@@ -13,6 +13,7 @@ import {
   Timer,
   Vibrate,
 } from "lucide-react";
+import { PROTOCOL_WAKE_REGISTER } from "@/protocol/companion";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -368,33 +369,46 @@ function WakeSection({ bridge }: { bridge: UseDs5BridgeResult }) {
   const info = bridge.dongleInfo;
   const learning = Boolean(info?.wakeLearning);
   const disabled = !info || bridge.operation !== null;
+  // switch-v6+ registers in the dock (by itself or by button), so there is nothing to start from a PC.
+  const registers = (info?.protocol ?? 0) >= PROTOCOL_WAKE_REGISTER;
   const status = !info
     ? "--"
-    : t(learning ? "ns.wakeLearningNow" : info.wakeBeaconLearned ? "ns.wakeLearned" : "ns.wakeNotLearned");
+    : registers
+      ? t(info.wakeBeaconLearned ? "ns.wakeRegistered" : "ns.wakeNotRegistered")
+      : t(learning ? "ns.wakeLearningNow" : info.wakeBeaconLearned ? "ns.wakeLearned" : "ns.wakeNotLearned");
 
   return (
     <Section wide icon={<Power size={17} />} title={t("ns.sections.wake")} description={t("ns.sections.wakeDescription")}>
       <div className="ns-stats ns-stats-single">
-        <Stat label={t("ns.wakeBeacon")} value={status} />
+        <Stat label={t(registers ? "ns.wakeRegistration" : "ns.wakeBeacon")} value={status} />
       </div>
-      <div className={`control-row control-row-action ${disabled ? "is-disabled" : ""}`}>
-        <span>
-          <strong>{t(learning ? "ns.wakeLearningTitle" : "ns.wakeLearnTitle")}</strong>
-          <small>{t(learning ? "ns.wakeLearningSteps" : "ns.wakeLearnDescription")}</small>
-        </span>
-        <Button
-          type="button"
-          variant={learning ? "outline" : "secondary"}
-          disabled={disabled}
-          onClick={() => void bridge.setWakeLearning(!learning)}
-        >
-          {t(learning ? "ns.wakeLearnCancel" : "ns.wakeLearnStart")}
-        </Button>
-      </div>
+      {registers ? (
+        <div className="control-row control-row-action">
+          <span>
+            <strong>{t("ns.wakeRegisterTitle")}</strong>
+            <small>{t("ns.wakeRegisterDescription")}</small>
+          </span>
+        </div>
+      ) : (
+        <div className={`control-row control-row-action ${disabled ? "is-disabled" : ""}`}>
+          <span>
+            <strong>{t(learning ? "ns.wakeLearningTitle" : "ns.wakeLearnTitle")}</strong>
+            <small>{t(learning ? "ns.wakeLearningSteps" : "ns.wakeLearnDescription")}</small>
+          </span>
+          <Button
+            type="button"
+            variant={learning ? "outline" : "secondary"}
+            disabled={disabled}
+            onClick={() => void bridge.setWakeLearning(!learning)}
+          >
+            {t(learning ? "ns.wakeLearnCancel" : "ns.wakeLearnStart")}
+          </Button>
+        </div>
+      )}
       <div className={`control-row control-row-action ${disabled || !info?.wakeBeaconLearned ? "is-disabled" : ""}`}>
         <span>
-          <strong>{t("ns.wakeForgetTitle")}</strong>
-          <small>{t("ns.wakeForgetDescription")}</small>
+          <strong>{t(registers ? "ns.wakeUnregisterTitle" : "ns.wakeForgetTitle")}</strong>
+          <small>{t(registers ? "ns.wakeUnregisterDescription" : "ns.wakeForgetDescription")}</small>
         </span>
         <Button
           type="button"
@@ -405,7 +419,7 @@ function WakeSection({ bridge }: { bridge: UseDs5BridgeResult }) {
           {t("ns.wakeForget")}
         </Button>
       </div>
-      <div className="config-tip">{t("ns.wakeHelp")}</div>
+      <div className="config-tip">{t(registers ? "ns.wakeRegisterHelp" : "ns.wakeHelp")}</div>
     </Section>
   );
 }

@@ -26,7 +26,7 @@ Tauri + React 앱이며, [AizawaHikaru233/DS5-NS2Pro-Dongle-Manager](https://git
   - 응답 속도: 스위치로 보내는 보고 주기를 15ms(정품 프로콘)부터 1ms까지 조절. DualSense 입력 Hz, 보낸 보고 Hz, 누른 뒤 다음 보고까지 대기 시간을 실시간 표시 (펌웨어 `switch-v4` 이상)
   - 매크로 편집기: 슬롯 4개, 단계마다 시간·버튼·양쪽 스틱. 단계 추가·삽입·복제·이동·삭제
   - 매크로 내보내기·가져오기: 텍스트 복사·붙여넣기 또는 .json 파일
-- **스위치 2 깨우기 비컨:** 학습 여부 표시, 학습 시작, 지우기
+- **스위치 2 깨우기:** 등록 여부 표시, 등록 지우기 (펌웨어 `switch-v6` 이상, 등록은 독에서 자동 또는 버튼으로). `switch-v5` 이하에서는 기존 조이콘 2 비컨 학습 화면이 나옵니다.
 - **충전 거치대** (펌웨어 `switch-v5` 이상): DualSense를 충전 거치대에 올리면 연결 끊기(PC/NS 모드), NS 모드에서는 먼저 스위치 본체 절전
 - PC/NS 설정 화면이 같은 구성: 상단 상태 표시줄(모드, DualSense, 배터리, 신호, 저장 상태)과 탭
 - DualSense 배터리와 신호 표시, 배터리 부족·연결 알림, 트레이, 자동 실행
@@ -68,7 +68,7 @@ pnpm build:msi     # MSI: src-tauri/target/release/bundle/msi/
 ## 출처
 
 - 매니저 기반: [GooGuJiang/ds5dongle-manager](https://github.com/GooGuJiang/ds5dongle-manager), [AizawaHikaru233/DS5-NS2Pro-Dongle-Manager](https://github.com/AizawaHikaru233/DS5-NS2Pro-Dongle-Manager) (MIT)
-- 펌웨어: [awalol/DS5Dongle](https://github.com/awalol/DS5Dongle), 스위치 프로 모드는 [Demogorgon314/DS5Dongle](https://github.com/Demogorgon314/DS5Dongle)
+- 펌웨어: [awalol/DS5Dongle](https://github.com/awalol/DS5Dongle), 스위치 프로 모드는 [Demogorgon314/DS5Dongle](https://github.com/Demogorgon314/DS5Dongle), 스위치 2 등록 방식은 [david419kr/Pico-NS2-Waker](https://github.com/david419kr/Pico-NS2-Waker)
 
 ## 라이선스
 

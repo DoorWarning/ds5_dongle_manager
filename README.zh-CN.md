@@ -26,7 +26,7 @@
   - 响应速度：向 Switch 发送报告的间隔，可从 15 毫秒（正版 Pro 手柄）调到 1 毫秒，并实时显示 DualSense 输入频率、报告频率和按下到下一次报告的等待时间（需固件 `switch-v4` 或更新）；
   - 4 个槽位的宏编辑器：每一步设置时间、按键和左右摇杆，可添加、插入、复制、移动、删除步骤。
   - 宏导出/导入：复制粘贴文本或 .json 文件。
-- **Switch 2 唤醒信标：** 显示是否已学习，可开始学习或清除。
+- **Switch 2 唤醒：** 显示接收器是否已注册到 Switch 2，可清除注册（需固件 `switch-v6` 或更新；注册在底座上自动或用按键完成）。`switch-v5` 及更早的固件仍显示原来的 Joy-Con 2 信标学习界面。
 - **充电座**（需固件 `switch-v5` 或更新）：DualSense 放上充电座时断开（PC/NS 模式），NS 模式下可先让 Switch 进入睡眠。
 - PC/NS 设置页面采用相同布局：顶部状态栏（模式、DualSense、电量、信号、保存状态）和标签页。
 - 显示 DualSense 电量和信号，提供低电量与连接通知、托盘图标和开机自启。
@@ -62,7 +62,7 @@ pnpm build:msi     # MSI 位于 src-tauri/target/release/bundle/msi/
 ## 致谢
 
 - 管理程序基础：[GooGuJiang/ds5dongle-manager](https://github.com/GooGuJiang/ds5dongle-manager)、[AizawaHikaru233/DS5-NS2Pro-Dongle-Manager](https://github.com/AizawaHikaru233/DS5-NS2Pro-Dongle-Manager)（MIT）
-- 固件：[awalol/DS5Dongle](https://github.com/awalol/DS5Dongle)；Switch Pro 模式来自 [Demogorgon314/DS5Dongle](https://github.com/Demogorgon314/DS5Dongle)
+- 固件：[awalol/DS5Dongle](https://github.com/awalol/DS5Dongle)；Switch Pro 模式来自 [Demogorgon314/DS5Dongle](https://github.com/Demogorgon314/DS5Dongle)；Switch 2 注册方式来自 [david419kr/Pico-NS2-Waker](https://github.com/david419kr/Pico-NS2-Waker)
 
 ## 许可证
 

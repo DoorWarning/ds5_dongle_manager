@@ -26,7 +26,7 @@ The app is a Tauri + React application, forked from [AizawaHikaru233/DS5-NS2Pro-
   - response speed: the report interval to the Switch, from 15 ms (a real Pro Controller) down to 1 ms, with a live readout of the DualSense input rate, the report rate and the wait from a press to the next report (firmware `switch-v4` or later);
   - a macro editor for the 4 slots. Each step has a time, buttons and both sticks; steps can be added, inserted, duplicated, moved and deleted.
   - macro export/import as text (copy and paste) or a .json file.
-- **Switch 2 wake beacon:** shows whether it is learned, and starts learning or forgets it.
+- **Switch 2 wake:** shows whether the dongle is registered with a Switch 2, and forgets it (firmware `switch-v6` or later; registering happens in the dock, by itself or by button). With `switch-v5` or older it shows the earlier Joy-Con 2 beacon learning instead.
 - **Charging dock** (firmware `switch-v5` or later): disconnect the DualSense when it goes on its charging dock (PC and NS mode), and in NS mode put the Switch to sleep first.
 - Both settings pages share one layout: a status bar (mode, DualSense, battery, signal, save state) and tabs.
 - Shows the DualSense battery and signal, with low-battery and connection notifications, a tray icon and autostart.
@@ -68,7 +68,7 @@ Pushing a tag `v*` (for example `v1.0.0`) runs the `Release manager` workflow, w
 ## Credits
 
 - Manager base: [GooGuJiang/ds5dongle-manager](https://github.com/GooGuJiang/ds5dongle-manager) and [AizawaHikaru233/DS5-NS2Pro-Dongle-Manager](https://github.com/AizawaHikaru233/DS5-NS2Pro-Dongle-Manager) (MIT)
-- Firmware: [awalol/DS5Dongle](https://github.com/awalol/DS5Dongle); Switch Pro mode from [Demogorgon314/DS5Dongle](https://github.com/Demogorgon314/DS5Dongle)
+- Firmware: [awalol/DS5Dongle](https://github.com/awalol/DS5Dongle); Switch Pro mode from [Demogorgon314/DS5Dongle](https://github.com/Demogorgon314/DS5Dongle); Switch 2 registration from [david419kr/Pico-NS2-Waker](https://github.com/david419kr/Pico-NS2-Waker)
 
 ## License
 

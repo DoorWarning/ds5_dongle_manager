@@ -35,6 +35,8 @@ export const PROTOCOL_NS_EDIT = 2;
 export const PROTOCOL_LATENCY = 3;
 /** switch-v5: PC-mode report moved to 0xFE, and Config_body has disconnect_on_dock. */
 export const PROTOCOL_DOCK = 4;
+/** switch-v6: the dongle registers with the Switch 2 over USB; older firmware learns a Joy-Con 2 beacon. */
+export const PROTOCOL_WAKE_REGISTER = 5;
 /** Bytes moved per request; fits both transports. */
 export const COMPANION_CHUNK = 32;
 
@@ -51,6 +53,7 @@ export interface DongleInfo {
   storedMode: DongleControllerMode;
   activeMode: DongleControllerMode;
   ds5Connected: boolean;
+  /** Ready to wake a Switch 2: registered (switch-v6+) or beacon learned (older). */
   wakeBeaconLearned: boolean;
   /** Learn mode is waiting for a Joy-Con 2 beacon (60 s window). */
   wakeLearning: boolean;
@@ -187,7 +190,7 @@ export class CompanionClient {
     await this.request(CompanionCommand.WakeLearn, [on ? 1 : 0]);
   }
 
-  /** Erases the learned wake beacon. */
+  /** Erases the registration, or the learned beacon on older firmware. */
   async forgetWakeBeacon(): Promise<void> {
     await this.request(CompanionCommand.WakeForget);
   }
